@@ -1,0 +1,271 @@
+:root {
+  background-color: #1a1a2e;
+  --color-text: #fff;
+  --color-primary: #6c63ff;
+  --color-secondary: #4ecdc4;
+  --color-success: #45b7d1;
+  --color-danger: #ff6b6b;
+  --color-bg: #16213e;
+  --color-card: #0f3460;
+  --color-message-sent: #6c63ff;
+  --color-message-received: #4ecdc4;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.App {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-bg);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+text {
+  color: var(--color-text);
+}
+
+/* Login Screen */
+.LoginContainer {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  gap: 20px;
+}
+
+.LoginTitle {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-bottom: 10px;
+}
+
+.LoginSubtitle {
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 30px;
+}
+
+.InputGroup {
+  width: 100%;
+  max-width: 400px;
+  margin-bottom: 20px;
+}
+
+.Input {
+  width: 100%;
+  padding: 15px;
+  font-size: 16px;
+  border: 2px solid var(--color-primary);
+  border-radius: 8px;
+  background-color: var(--color-card);
+  color: var(--color-text);
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.Input:focus {
+  border-color: var(--color-secondary);
+  box-shadow: 0 0 0 3px rgba(78, 205, 196, 0.2);
+}
+
+.LoginButton {
+  width: 100%;
+  max-width: 400px;
+  padding: 15px;
+  background-color: var(--color-primary);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.LoginButton:hover {
+  background-color: #5a54d1;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(108, 99, 255, 0.3);
+}
+
+/* Chat Screen */
+.ChatContainer {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100vh;
+}
+
+.Header {
+  background-color: var(--color-card);
+  padding: 15px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.HeaderTitle {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.UserInfo {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.ConnectionStatus {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.ConnectionStatus.Connected {
+  color: var(--color-success);
+}
+
+.ConnectionStatus.Disconnected {
+  color: var(--color-danger);
+}
+
+.MessagesContainer {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  background-color: var(--color-bg);
+}
+
+.Message {
+  display: flex;
+  max-width: 80%;
+  animation: fadeIn 0.3s ease;
+}
+
+.Message.Sent {
+  align-self: flex-end;
+  justify-content: flex-end;
+}
+
+.Message.Received {
+  align-self: flex-start;
+  justify-content: flex-start;
+}
+
+.MessageContent {
+  padding: 12px 16px;
+  border-radius: 18px;
+  max-width: 100%;
+}
+
+.Message.Sent .MessageContent {
+  background-color: var(--color-message-sent);
+  border-bottom-right-radius: 4px;
+}
+
+.Message.Received .MessageContent {
+  background-color: var(--color-message-received);
+  border-bottom-left-radius: 4px;
+}
+
+.MessageUserId {
+  font-size: 12px;
+  font-weight: 600;
+  opacity: 0.8;
+  margin-bottom: 4px;
+}
+
+.MessageText {
+  font-size: 14px;
+  line-height: 1.4;
+  margin-bottom: 6px;
+}
+
+.MessageTime {
+  font-size: 10px;
+  opacity: 0.7;
+  align-self: flex-end;
+}
+
+.InputContainer {
+  display: flex;
+  gap: 10px;
+  padding: 15px 20px;
+  background-color: var(--color-card);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.MessageInput {
+  flex: 1;
+  padding: 12px 16px;
+  font-size: 14px;
+  border: 2px solid transparent;
+  border-radius: 24px;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.MessageInput:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.2);
+}
+
+.SendButton {
+  padding: 12px 24px;
+  background-color: var(--color-primary);
+  color: white;
+  border: none;
+  border-radius: 24px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  align-self: center;
+}
+
+.SendButton:hover {
+  background-color: #5a54d1;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(108, 99, 255, 0.3);
+}
+
+.SendButton:disabled {
+  background-color: #4a4a6a;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.ButtonText {
+  color: white;
+  font-weight: 600;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Scrollbar styles removed for Lynx compatibility */

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>WebSocket Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .log { margin: 10px 0; padding: 10px; border: 1px solid #ddd; background: #f5f5f5; }
+        .error { color: red; }
+        .success { color: green; }
+    </style>
+</head>
+<body>
+    <h1>WebSocket Connection Test</h1>
+    
+    <div>
+        <label for="userId">User ID:</label>
+        <input type="text" id="userId" value="testuser">
+        <button id="connectBtn">Connect WebSocket</button>
+        <button id="disconnectBtn">Disconnect</button>
+    </div>
+    
+    <div class="log" id="log"></div>
+    
+    <script>
+        const log = document.getElementById('log');
+        const connectBtn = document.getElementById('connectBtn');
+        const disconnectBtn = document.getElementById('disconnectBtn');
+        const userIdInput = document.getElementById('userId');
+        
+        let ws = null;
+        
+        function appendLog(message, type = '') {
+            const div = document.createElement('div');
+            div.textContent = `${new Date().toLocaleTimeString()}: ${message}`;
+            if (type) {
+                div.className = type;
+            }
+            log.appendChild(div);
+            log.scrollTop = log.scrollHeight;
+        }
+        
+        connectBtn.addEventListener('click', () => {
+            const userId = userIdInput.value.trim();
+            if (!userId) {
+                appendLog('Please enter a user ID', 'error');
+                return;
+            }
+            
+            try {
+                appendLog('Attempting to connect to ws://localhost:3001');
+                ws = new WebSocket('ws://localhost:3001');
+                
+                ws.onopen = () => {
+                    appendLog('WebSocket connection established!', 'success');
+                    appendLog('Connection readyState: OPEN');
+                };
+                
+                ws.onmessage = (event) => {
+                    appendLog(`Received message: ${event.data}`);
+                };
+                
+                ws.onclose = (event) => {
+                    appendLog(`WebSocket connection closed: Code ${event.code}, Reason: ${event.reason}`);
+                    appendLog(`Was clean: ${event.wasClean}`);
+                };
+                
+                ws.onerror = (error) => {
+                    appendLog(`WebSocket error: ${error}`, 'error');
+                    if (error instanceof Error) {
+                        appendLog(`Error details: ${error.name} - ${error.message}`, 'error');
+                    }
+                };
+                
+            } catch (error) {
+                appendLog(`Exception while connecting: ${error}`, 'error');
+            }
+        });
+        
+        disconnectBtn.addEventListener('click', () => {
+            if (ws) {
+                appendLog('Closing WebSocket connection...');
+                ws.close();
+                ws = null;
+            } else {
+                appendLog('No active WebSocket connection to close');
+            }
+        });
+        
+        appendLog('Test page loaded. Click "Connect WebSocket" to start.');
+    </script>
+</body>
+</html>
