@@ -6,7 +6,7 @@ import { pluginTypeCheck } from '@rsbuild/plugin-type-check'
 
 export default defineConfig({
   server: {
-    port: 3001,
+    port: 3000,
     host: '10.112.227.142',
   },
   plugins: [

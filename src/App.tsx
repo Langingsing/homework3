@@ -29,9 +29,14 @@ export function App(props: {
   // Load messages from local storage on initial render
   useEffect(() => {
     try {
-      const storedMessages = localStorage.getItem(MESSAGES_STORAGE_KEY)
-      if (storedMessages) {
-        setMessages(JSON.parse(storedMessages))
+      // Check if localStorage is available
+      if (typeof localStorage !== 'undefined') {
+        const storedMessages = localStorage.getItem(MESSAGES_STORAGE_KEY)
+        if (storedMessages) {
+          setMessages(JSON.parse(storedMessages))
+        }
+      } else {
+        console.log('localStorage is not available, using default messages')
       }
     } catch (error) {
       console.error('Failed to load messages from local storage:', error)
@@ -41,7 +46,10 @@ export function App(props: {
   // Save messages to local storage whenever messages change
   useEffect(() => {
     try {
-      localStorage.setItem(MESSAGES_STORAGE_KEY, JSON.stringify(messages))
+      // Check if localStorage is available
+      if (typeof localStorage !== 'undefined') {
+        localStorage.setItem(MESSAGES_STORAGE_KEY, JSON.stringify(messages))
+      }
     } catch (error) {
       console.error('Failed to save messages to local storage:', error)
     }
@@ -64,27 +72,38 @@ export function App(props: {
       wsRef.current = ws
 
       ws.onopen = () => {
-        console.log('WebSocket connected')
-        setConnected(true)
-        setShowLogin(false)
-        console.log('setShowLogin(false) called')
-      }
+          console.log('WebSocket connected')
+          setConnected(true)
+          setShowLogin(false)
+          console.log('setShowLogin(false) called')
+          
+          // 发送用户ID给服务器
+          if (userId.trim()) {
+            ws.send(JSON.stringify({
+              type: 'user_connected',
+              userId: userId.trim()
+            }))
+            console.log('Sent user ID to server:', userId.trim())
+          }
+        }
 
-      ws.onmessage = (event) => {
+      ws.onmessage = (event: any) => {
         try {
-          const newMessage = JSON.parse(event.data) as Message
+          // Handle message data based on @lynx-js/websocket API
+          const data = typeof event === 'string' ? event : event.data;
+          const newMessage = JSON.parse(data) as Message
           setMessages(prev => [...prev, newMessage])
-        } catch (error) {
+        } catch (error: any) {
           console.error('Failed to parse message:', error)
         }
       }
 
-      ws.onclose = () => {
-        console.log('WebSocket disconnected')
+      ws.onclose = (event: any) => {
+        console.log(`WebSocket disconnected, code: ${event.code || 'unknown'}, reason: ${event.reason || 'unknown'}`)
         setConnected(false)
       }
 
-      ws.onerror = (error) => {
+      ws.onerror = (error: any) => {
         console.error('WebSocket error:', error)
       }
     } catch (error) {
@@ -122,9 +141,6 @@ export function App(props: {
 
   return (
     <view style={{width: '100%', height: '100%', backgroundColor: '#1a1a2e'}}>
-      {/* Debug: Display current showLogin state */}
-      <text style={{color: 'white', fontSize: '14px', padding: '10px'}}>Debug: showLogin = {String(showLogin)}</text>
-      
       {showLogin ? (
         <view style={{padding: '20px'}}>
           <text style={{fontSize: '32px', fontWeight: 'bold', color: '#6c63ff', marginBottom: '10px'}}>Hybrid Chat App</text>
